@@ -147,7 +147,7 @@ function showPixel(T) {
   });
 
   pixelInfo.textContent =
-    `Vektor asli : [${v.join(", ")}]\n\n${lines.join("\n")}\n\nVektor hasil: [${final.join(", ")}]`;
+    `asli : [${v.join(", ")}]\n\n${lines.join("\n")}\n\nhasil: [${final.join(", ")}]`;
 }
 
 // up poto

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulator Filter Foto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Simulator Filter Foto</h1>
+    <p>Penerapan Aljabar Linear pada Teknik Informatika</p>
+  </header>
+
+  <main>
+    <section class="card viewer">
+      <label id="dropzone" class="dropzone" for="fileInput">
+        <strong>Pilih foto</strong>
+        <span>(JPG, PNG, WEBP)</span>
+      </label>
+      <input type="file" id="fileInput" accept="image/*" class="visually-hidden">
+
+      <canvas id="canvas" hidden></canvas>
+      <p id="info" class="info" aria-live="polite"></p>
+    </section>
+
+    <aside class="card controls">
+      <h2>Filter Warna</h2>
+      <div class="filters">
+        <button class="filter active" data-filter="original" disabled>Asli</button>
+        <button class="filter" data-filter="grayscale" disabled>Grayscale</button>
+        <button class="filter" data-filter="sepia" disabled>Sepia</button>
+        <button class="filter" data-filter="negative" disabled>Negative</button>
+      </div>
+
+      <h2>Penyesuaian</h2>
+      <label class="slider">
+        <span>Brightness <output id="brightnessValue">0</output></span>
+        <input type="range" id="brightness" min="-100" max="100" value="0" disabled>
+      </label>
+      <label class="slider">
+        <span>Contrast <output id="contrastValue">100%</output></span>
+        <input type="range" id="contrast" min="0" max="200" value="100" disabled>
+      </label>
+
+      <div class="actions">
+        <button id="changeBtn" class="btn" disabled>Ganti Foto</button>
+        <button id="resetBtn" class="btn" disabled>Reset</button>
+        <button id="downloadBtn" class="btn primary" disabled>Download</button>
+      </div>
+    </aside>
+
+    <section class="card math">
+      <div class="math-grid">
+        <div>
+          <h3>Matriks T saat ini</h3>
+          <table id="matrix"></table>
+        </div>
+        <div>
+          <h3>Contoh satu piksel</h3>
+          <p id="pixelInfo" class="pixel">Unggah foto, lalu klik salah satu titik pada foto.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
